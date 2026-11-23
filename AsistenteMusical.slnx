@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AsistenteMusical.Chat.Console/AsistenteMusical.Chat.Console.csproj" />
+    <Project Path="src/AsistenteMusical.ChatCore/AsistenteMusical.ChatCore.csproj" />
+    <Project Path="src/AsistenteMusical.McpServer/AsistenteMusical.McpServer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AsistenteMusical.Tests/AsistenteMusical.Tests.csproj" />
+  </Folder>
+</Solution>

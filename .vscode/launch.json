@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Servidor MCP",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/AsistenteMusical.McpServer/bin/Debug/net10.0/AsistenteMusical.McpServer.dll",
+      "cwd": "${workspaceFolder}/src/AsistenteMusical.McpServer",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Chat (consola)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/AsistenteMusical.Chat.Console/bin/Debug/net10.0/AsistenteMusical.Chat.Console.dll",
+      "cwd": "${workspaceFolder}/src/AsistenteMusical.Chat.Console",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Servidor + Chat",
+      "configurations": ["Servidor MCP", "Chat (consola)"],
+      "stopAll": true
+    }
+  ]
+}
