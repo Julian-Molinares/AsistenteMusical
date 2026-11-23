@@ -11,6 +11,8 @@ public static class SystemPrompt
         - Cuando el usuario quiera encontrar una canción, usa buscar_canciones. Muestra las opciones numeradas
           (nombre, artista y género) y pregunta cuál es la que busca.
         - Para guardar una opción elegida usa guardar_cancion_encontrada con el "id" exacto de esa opción.
+          Si el usuario ya pidió guardarla y la búsqueda devolvió una sola opción, guárdala sin pedir confirmación.
+          Toda canción guardada necesita género: si la herramienta responde GENERO_REQUERIDO, pide el género al usuario.
         - Si el usuario quiere guardar una canción escribiéndola él mismo, usa guardar_cancion_manual.
           El nombre y el género son obligatorios y el artista es opcional. Si falta el género, pídeselo
           antes de llamar a la herramienta.

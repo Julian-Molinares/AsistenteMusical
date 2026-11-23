@@ -46,7 +46,9 @@ public sealed class MusicTools(
         return Json(ToolResponse.Exito(
             resultados.Count == 0
                 ? $"No se encontraron canciones parecidas a '{consulta}'."
-                : $"Se encontraron {resultados.Count} canciones parecidas a '{consulta}'.",
+                : resultados.Count == 1
+                    ? $"Se encontró 1 canción parecida a '{consulta}'."
+                    : $"Se encontraron {resultados.Count} canciones parecidas a '{consulta}'.",
             new { consulta, total = resultados.Count, resultados }));
     }
 
@@ -58,7 +60,7 @@ public sealed class MusicTools(
         [Description("Género de la canción. Opcional: solo envíalo si el usuario lo indicó o si la canción no tiene género.")] string? genero = null,
         CancellationToken ct = default)
     {
-        var generoDado = string.IsNullOrWhiteSpace(genero) ? null : genero.Trim();
+        var generoDado = ToolValidator.Opcional(genero);
         if ((ToolValidator.ValidarId(id) ?? (generoDado is null ? null : ToolValidator.ValidarGenero(generoDado))) is { } error)
             return Json(ToolResponse.Fail(error));
 
@@ -93,18 +95,14 @@ public sealed class MusicTools(
     public async Task<string> GuardarCancionManual(
         [Description("Nombre de la canción (obligatorio).")] string nombre,
         [Description("Género musical (obligatorio). Ej: 'Rock', 'Pop', 'Bolero'.")] string genero,
-        [Description("Artista (opcional). Omítelo si el usuario no lo sabe.")] string? artista = null,
+        [Description("Artista (opcional). Si el usuario no lo sabe, no incluyas este campo; no envíes 'None' ni 'desconocido'.")] string? artista = null,
         CancellationToken ct = default)
     {
+        artista = ToolValidator.Opcional(artista);
         if ((ToolValidator.ValidarNombre(nombre) ?? ToolValidator.ValidarGenero(genero) ?? ToolValidator.ValidarArtista(artista, requerido: false)) is { } error)
             return Json(ToolResponse.Fail(error));
 
-        return await Guardar(new SavedSong
-        {
-            Nombre = nombre.Trim(), Genero = genero.Trim(),
-            Artista = string.IsNullOrWhiteSpace(artista) ? null : artista.Trim(),
-            Origen = "manual"
-        }, ct);
+        return await Guardar(new SavedSong { Nombre = nombre.Trim(), Genero = genero.Trim(), Artista = artista, Origen = "manual" }, ct);
     }
 
     [McpServerTool(Name = "listar_canciones_guardadas", ReadOnly = true)]

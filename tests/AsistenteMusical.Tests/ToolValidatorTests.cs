@@ -65,6 +65,15 @@ public class ToolValidatorTests
     public void Artista_requerido() =>
         Assert.Equal(ErrorCodes.ArtistaRequerido, ToolValidator.ValidarArtista(" ", requerido: true)?.Codigo);
 
+    [Theory]
+    [InlineData("None", null)]
+    [InlineData("desconocido", null)]
+    [InlineData("N/A", null)]
+    [InlineData("  ", null)]
+    [InlineData(" Adele ", "Adele")]
+    public void Opcional_trata_marcadores_como_omitido(string valor, string? esperado) =>
+        Assert.Equal(esperado, ToolValidator.Opcional(valor));
+
     [Fact]
     public void Nombre_requerido() => Assert.Equal(ErrorCodes.NombreRequerido, ToolValidator.ValidarNombre("")?.Codigo);
 }

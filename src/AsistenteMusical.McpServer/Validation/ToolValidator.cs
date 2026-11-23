@@ -40,6 +40,12 @@ public static class ToolValidator
         return Longitud("artista", artista, 1, 100, ErrorCodes.ArtistaRequerido, "El nombre del artista es obligatorio.");
     }
 
+    private static readonly string[] Omitidos = ["none", "null", "nil", "n a", "na", "desconocido", "sin artista", "no se", "ninguno", "unknown", "anonimo"];
+
+    /// <summary>Los modelos pequeños a veces mandan "None" o "desconocido" en vez de omitir un campo opcional.</summary>
+    public static string? Opcional(string? valor) =>
+        string.IsNullOrWhiteSpace(valor) || Omitidos.Contains(TextNormalizer.Normalize(valor)) ? null : valor.Trim();
+
     public static ToolError? ValidarAgrupacion(string? valor, out string agrupacion)
     {
         agrupacion = TextNormalizer.Normalize(valor) is { Length: > 0 } n ? n : "ninguno";
