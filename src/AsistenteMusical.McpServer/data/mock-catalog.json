@@ -1,0 +1,75 @@
+{
+  "tracks": {
+    "items": [
+      { "id": "trk-0001", "name": "Hello", "artists": [ { "id": "art-001", "name": "Adele", "genres": ["Pop"] } ], "album": { "name": "25", "release_date": "2015-11-20" } },
+      { "id": "trk-0002", "name": "Hello", "artists": [ { "id": "art-002", "name": "Lionel Richie", "genres": ["R&B/Soul"] } ], "album": { "name": "Can't Slow Down", "release_date": "1983-10-11" } },
+      { "id": "trk-0003", "name": "Hello", "artists": [ { "id": "art-003", "name": "Evanescence", "genres": ["Rock"] } ], "album": { "name": "Fallen", "release_date": "2003-03-04" } },
+      { "id": "trk-0004", "name": "Hello", "artists": [ { "id": "art-004", "name": "Martin Solveig", "genres": ["Electrónica"] }, { "id": "art-005", "name": "Dragonette", "genres": ["Electrónica"] } ], "album": { "name": "Smash", "release_date": "2011" } },
+
+      { "id": "trk-0010", "name": "Bésame Mucho", "artists": [ { "id": "art-010", "name": "Andrea Bocelli", "genres": ["Clásica/Pop"] } ], "album": { "name": "Amore", "release_date": "2006-01-30" } },
+      { "id": "trk-0011", "name": "Bésame Mucho", "artists": [ { "id": "art-011", "name": "The Beatles", "genres": ["Rock"] } ], "album": { "name": "Anthology 1", "release_date": "1995-11-21" } },
+      { "id": "trk-0012", "name": "Besame Mucho", "artists": [ { "id": "art-012", "name": "Diana Krall", "genres": ["Jazz"] } ], "album": { "name": "The Look of Love", "release_date": "2001" } },
+
+      { "id": "trk-0020", "name": "Yesterday", "artists": [ { "id": "art-011", "name": "The Beatles", "genres": ["Rock"] } ], "album": { "name": "Help!", "release_date": "1965-08-06" } },
+      { "id": "trk-0021", "name": "Yesterday Once More", "artists": [ { "id": "art-020", "name": "Carpenters", "genres": ["Pop"] } ], "album": { "name": "Now & Then", "release_date": "1973-05-01" } },
+
+      { "id": "trk-0030", "name": "Despacito", "artists": [ { "id": "art-030", "name": "Luis Fonsi", "genres": ["Reggaetón"] }, { "id": "art-031", "name": "Daddy Yankee", "genres": ["Reggaetón"] } ], "album": { "name": "Despacito", "release_date": "2017-01-13" } },
+      { "id": "trk-0031", "name": "Despacito (Remix)", "artists": [ { "id": "art-030", "name": "Luis Fonsi", "genres": ["Reggaetón"] }, { "id": "art-031", "name": "Daddy Yankee", "genres": ["Reggaetón"] }, { "id": "art-032", "name": "Justin Bieber", "genres": ["Pop"] } ], "album": { "name": "Despacito (Remix)", "release_date": "2017-04-17" } },
+
+      { "id": "trk-0040", "name": "Hurt", "artists": [ { "id": "art-040", "name": "Nine Inch Nails", "genres": ["Rock"] } ], "album": { "name": "The Downward Spiral", "release_date": "1994-03-08" } },
+      { "id": "trk-0041", "name": "Hurt", "artists": [ { "id": "art-041", "name": "Johnny Cash", "genres": ["Country"] } ], "album": { "name": "American IV: The Man Comes Around", "release_date": "2002-11-05" } },
+      { "id": "trk-0042", "name": "Halo", "artists": [ { "id": "art-042", "name": "Beyoncé", "genres": ["R&B/Soul", "Pop"] } ], "album": { "name": "I AM...SASHA FIERCE", "release_date": "2008" } },
+      { "id": "trk-0043", "name": "Halo", "artists": [ { "id": "art-043", "name": "Depeche Mode", "genres": ["Electrónica"] } ], "album": { "name": "Violator", "release_date": "1990-03-19" } },
+      { "id": "trk-0044", "name": "Hallelujah", "artists": [ { "id": "art-044", "name": "Leonard Cohen", "genres": ["Folk"] } ], "album": { "name": "Various Positions", "release_date": "1984" } },
+      { "id": "trk-0045", "name": "Hallelujah", "artists": [ { "id": "art-045", "name": "Jeff Buckley", "genres": ["Rock"] } ], "album": { "name": "Grace", "release_date": "1994-08-23" } },
+      { "id": "trk-0046", "name": "Hallelujah", "artists": [ { "id": "art-046", "name": "Pentatonix", "genres": ["Pop"] } ], "album": { "name": "A Pentatonix Christmas", "release_date": "2016-10-21" } },
+
+      { "id": "trk-0050", "name": "Crazy in Love", "artists": [ { "id": "art-042", "name": "Beyoncé", "genres": ["R&B/Soul", "Pop"] }, { "id": "art-050", "name": "JAY-Z", "genres": ["Hip-Hop"] } ], "album": { "name": "Dangerously in Love", "release_date": "2003-06-23" } },
+      { "id": "trk-0051", "name": "Love Story", "artists": [ { "id": "art-051", "name": "Taylor Swift", "genres": ["Pop"] } ], "album": { "name": "Fearless", "release_date": "2008-11-11" } },
+      { "id": "trk-0052", "name": "I Will Always Love You", "artists": [ { "id": "art-052", "name": "Whitney Houston", "genres": ["R&B/Soul"] } ], "album": { "name": "The Bodyguard (Original Soundtrack Album)", "release_date": "1992-11-17" } },
+      { "id": "trk-0053", "name": "Love Me Tender", "artists": [ { "id": "art-053", "name": "Elvis Presley", "genres": ["Rock"] } ], "album": { "name": "Elvis' Golden Records", "release_date": "1958-03-21" } },
+      { "id": "trk-0054", "name": "Love Yourself", "artists": [ { "id": "art-032", "name": "Justin Bieber", "genres": ["Pop"] } ], "album": { "name": "Purpose", "release_date": "2015-11-13" } },
+      { "id": "trk-0055", "name": "Can't Help Falling in Love", "artists": [ { "id": "art-053", "name": "Elvis Presley", "genres": ["Rock"] } ], "album": { "name": "Blue Hawaii", "release_date": "1961-10-01" } },
+      { "id": "trk-0056", "name": "lovely", "artists": [ { "id": "art-054", "name": "Billie Eilish", "genres": ["Pop"] }, { "id": "art-055", "name": "Khalid", "genres": ["R&B/Soul"] } ], "album": { "name": "lovely (with Khalid)", "release_date": "2018-04-19" } },
+      { "id": "trk-0057", "name": "Love On Top", "artists": [ { "id": "art-042", "name": "Beyoncé", "genres": ["R&B/Soul", "Pop"] } ], "album": { "name": "4", "release_date": "2011-06-24" } },
+      { "id": "trk-0058", "name": "All You Need Is Love", "artists": [ { "id": "art-011", "name": "The Beatles", "genres": ["Rock"] } ], "album": { "name": "Magical Mystery Tour", "release_date": "1967-11-27" } },
+      { "id": "trk-0059", "name": "Endless Love", "artists": [ { "id": "art-002", "name": "Lionel Richie", "genres": ["R&B/Soul"] }, { "id": "art-056", "name": "Diana Ross", "genres": ["R&B/Soul"] } ], "album": { "name": "Endless Love", "release_date": "1981" } },
+      { "id": "trk-0060", "name": "Love Shack", "artists": [ { "id": "art-057", "name": "The B-52's", "genres": ["Rock"] } ], "album": { "name": "Cosmic Thing", "release_date": "1989-06-27" } },
+      { "id": "trk-0061", "name": "Stupid Love", "artists": [ { "id": "art-058", "name": "Lady Gaga", "genres": ["Pop"] } ], "album": { "name": "Chromatica", "release_date": "2020-05-29" } },
+
+      { "id": "trk-0062", "name": "Gasolina", "artists": [ { "id": "art-031", "name": "Daddy Yankee", "genres": ["Reggaetón"] } ], "album": { "name": "Barrio Fino", "release_date": "2004-07-13" } },
+      { "id": "trk-0063", "name": "Tití Me Preguntó", "artists": [ { "id": "art-033", "name": "Bad Bunny", "genres": ["Reggaetón"] } ], "album": { "name": "Un Verano Sin Ti", "release_date": "2022-05-06" } },
+      { "id": "trk-0064", "name": "Dákiti", "artists": [ { "id": "art-033", "name": "Bad Bunny", "genres": ["Reggaetón"] }, { "id": "art-034", "name": "Jhayco", "genres": ["Reggaetón"] } ], "album": { "name": "El Último Tour Del Mundo", "release_date": "2020-11-27" } },
+
+      { "id": "trk-0065", "name": "Corazón Partío", "artists": [ { "id": "art-061", "name": "Alejandro Sanz", "genres": ["Balada"] } ], "album": { "name": "Más", "release_date": "1997" } },
+      { "id": "trk-0066", "name": "Vivir Así Es Morir de Amor", "artists": [ { "id": "art-062", "name": "Camilo Sesto", "genres": ["Balada"] } ], "album": { "name": "Sentimientos", "release_date": "1978" } },
+      { "id": "trk-0067", "name": "El Triste", "artists": [ { "id": "art-063", "name": "José José", "genres": ["Balada"] } ], "album": { "name": "El Triste", "release_date": "1970" } },
+      { "id": "trk-0068", "name": "No Sé Tú", "artists": [ { "id": "art-060", "name": "Luis Miguel", "genres": ["Bolero"] } ], "album": { "name": "Romance", "release_date": "1991-11-19" } },
+      { "id": "trk-0069", "name": "Inolvidable", "artists": [ { "id": "art-060", "name": "Luis Miguel", "genres": ["Bolero"] } ], "album": { "name": "Romance", "release_date": "1991-11-19" } },
+
+      { "id": "trk-0070", "name": "Ella Baila Sola", "artists": [ { "id": "art-070", "name": "Eslabon Armado", "genres": ["Regional Mexicano"] }, { "id": "art-071", "name": "Peso Pluma", "genres": ["Regional Mexicano"] } ], "album": { "name": "DESVELADO", "release_date": "2023" } },
+      { "id": "trk-0071", "name": "un x100to", "artists": [ { "id": "art-072", "name": "Grupo Frontera", "genres": ["Regional Mexicano"] }, { "id": "art-033", "name": "Bad Bunny", "genres": ["Reggaetón"] } ], "album": { "name": "un x100to", "release_date": "2023-04-17" } },
+      { "id": "trk-0072", "name": "La Chona", "artists": [ { "id": "art-073", "name": "Los Tucanes de Tijuana", "genres": ["Regional Mexicano"] } ], "album": { "name": "Tucanes de Plata", "release_date": "1995" } },
+
+      { "id": "trk-0073", "name": "One More Time", "artists": [ { "id": "art-080", "name": "Daft Punk", "genres": ["Electrónica"] } ], "album": { "name": "Discovery", "release_date": "2001-03-12" } },
+      { "id": "trk-0074", "name": "Levels", "artists": [ { "id": "art-081", "name": "Avicii", "genres": ["Electrónica"] } ], "album": { "name": "Levels", "release_date": "2011-10-28" } },
+      { "id": "trk-0075", "name": "Wake Me Up", "artists": [ { "id": "art-081", "name": "Avicii", "genres": ["Electrónica"] } ], "album": { "name": "True", "release_date": "2013-09-13" } },
+
+      { "id": "trk-0076", "name": "Lose Yourself", "artists": [ { "id": "art-090", "name": "Eminem", "genres": ["Hip-Hop"] } ], "album": { "name": "8 Mile", "release_date": "2002-10-29" } },
+      { "id": "trk-0077", "name": "Without Me", "artists": [ { "id": "art-090", "name": "Eminem", "genres": ["Hip-Hop"] } ], "album": { "name": "The Eminem Show", "release_date": "2002-05-26" } },
+      { "id": "trk-0078", "name": "HUMBLE.", "artists": [ { "id": "art-091", "name": "Kendrick Lamar", "genres": ["Hip-Hop"] } ], "album": { "name": "DAMN.", "release_date": "2017-04-14" } },
+
+      { "id": "trk-0079", "name": "What a Wonderful World", "artists": [ { "id": "art-092", "name": "Louis Armstrong", "genres": ["Jazz"] } ], "album": { "name": "What a Wonderful World", "release_date": "1968" } },
+      { "id": "trk-0080", "name": "Take Five", "artists": [ { "id": "art-093", "name": "The Dave Brubeck Quartet", "genres": ["Jazz"] } ], "album": { "name": "Time Out", "release_date": "1959-12-14" } },
+      { "id": "trk-0081", "name": "Fly Me to the Moon", "artists": [ { "id": "art-094", "name": "Frank Sinatra", "genres": ["Jazz"] } ], "album": { "name": "It Might as Well Be Swing", "release_date": "1964" } },
+
+      { "id": "trk-0082", "name": "Bohemian Rhapsody", "artists": [ { "id": "art-095", "name": "Queen", "genres": ["Rock"] } ], "album": { "name": "A Night at the Opera", "release_date": "1975-11-21" } },
+      { "id": "trk-0083", "name": "Rayando el Sol", "artists": [ { "id": "art-096", "name": "Maná", "genres": ["Rock"] } ], "album": { "name": "¿Dónde Jugarán los Niños?", "release_date": "1992" } },
+      { "id": "trk-0084", "name": "De Música Ligera", "artists": [ { "id": "art-097", "name": "Soda Stereo", "genres": ["Rock"] } ], "album": { "name": "Canción Animal", "release_date": "1990" } },
+      { "id": "trk-0085", "name": "Eres", "artists": [ { "id": "art-098", "name": "Café Tacvba", "genres": ["Rock"] } ], "album": { "name": "Cuatro Caminos", "release_date": "2003" } },
+      { "id": "trk-0086", "name": "Hips Don't Lie", "artists": [ { "id": "art-100", "name": "Shakira", "genres": ["Pop"] } ], "album": { "name": "Oral Fixation, Vol. 2", "release_date": "2005-11-28" } },
+
+      { "id": "trk-0099", "name": "Canción Sin Género Demo", "artists": [ { "id": "art-099", "name": "Artista Demo", "genres": [] } ], "album": { "name": "Demo", "release_date": "2024-01-01" } }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "actualizado": "2026-11-22T00:00:00Z",
+  "canciones": [
+    {
+      "id": "6f1c2a4e-1b7d-4c0e-9a51-3d2f8e0b7c11",
+      "nombre": "Yesterday",
+      "artista": "The Beatles",
+      "genero": "Rock",
+      "album": "Help!",
+      "anio": 1965,
+      "origen": "catalogo",
+      "proveedor": "Mock",
+      "idExterno": "trk-0020",
+      "guardadaEn": "2026-11-22T00:00:00Z"
+    },
+    {
+      "id": "0b9d4e62-8f3a-4a7c-b1e5-6c2d9f4a8e22",
+      "nombre": "All You Need Is Love",
+      "artista": "The Beatles",
+      "genero": "Rock",
+      "album": "Magical Mystery Tour",
+      "anio": 1967,
+      "origen": "catalogo",
+      "proveedor": "Mock",
+      "idExterno": "trk-0058",
+      "guardadaEn": "2026-11-22T00:00:00Z"
+    },
+    {
+      "id": "c47a1f08-2e6b-4d93-8c0a-5b1e7f3d9a33",
+      "nombre": "Take Five",
+      "artista": "The Dave Brubeck Quartet",
+      "genero": "Jazz",
+      "album": "Time Out",
+      "anio": 1959,
+      "origen": "catalogo",
+      "proveedor": "Mock",
+      "idExterno": "trk-0080",
+      "guardadaEn": "2026-11-22T00:00:00Z"
+    },
+    {
+      "id": "a93e5d17-7c2f-4b8a-9e06-1f4c8b2d6e44",
+      "nombre": "Canción del viaje",
+      "artista": null,
+      "genero": "Rock",
+      "album": null,
+      "anio": null,
+      "origen": "manual",
+      "proveedor": null,
+      "idExterno": null,
+      "guardadaEn": "2026-11-22T00:00:00Z"
+    }
+  ]
+}
