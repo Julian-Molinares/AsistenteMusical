@@ -1,0 +1,221 @@
+# Comparación de modelos: guion completo (plan, sección 10.3) con qwen3.5:9b
+
+Configuración efectiva
+  Modelo local:  qwen3.5:9b   (think=false, num_ctx=8192, temperature=0.2)
+  API del LLM:   http://localhost:11434/api/chat
+  Servidor MCP:  http://localhost:5000/mcp
+  Máx. llamadas: 6   timeout: 180 s
+
+Conectando al servidor MCP... conectado.
+Herramientas MCP descubiertas (6):
+  - buscar_canciones: Busca canciones en el catálogo musical por nombre, y opcionalmente por artista, por ejemplo 'hello adele'. Devuelve como máximo 10 opciones numeradas. Úsala cuando el usuario quiera encontrar una canción; después pregúntale cuál de las opciones es la que busca.
+  - guardar_cancion_encontrada: Guarda en la biblioteca del usuario una canción que salió en una búsqueda previa. Requiere el 'id' exacto del resultado elegido por el usuario.
+  - guardar_cancion_manual: Guarda una canción escrita por el usuario sin buscarla en el catálogo. 'nombre' y 'genero' son obligatorios; 'artista' es opcional y se puede omitir.
+  - listar_canciones_guardadas: Lista las canciones guardadas en la biblioteca del usuario. Puede agruparlas por artista o por género.
+  - canciones_guardadas_por_artista: Devuelve las canciones guardadas de un artista. No distingue mayúsculas ni acentos y acepta parte del nombre.
+  - canciones_guardadas_por_genero: Devuelve las canciones guardadas de un género. No distingue mayúsculas ni acentos.
+Escribe tu mensaje. Comandos: /ayuda /herramientas /config /nueva /debug /mcp /salir
+
+Tú: Hola, ¿qué puedes hacer?
+[LLM] Llamada #1 a POST http://localhost:11434/api/chat (2 mensajes, 6 herramientas)
+Asistente: ¡Hola! Soy tu asistente musical. Puedo ayudarte a:
+
+1. **Buscar canciones** en el catálogo por nombre y artista (por ejemplo, "hello adele").
+2. **Guardar canciones** en tu biblioteca personal una vez que las encuentres.
+3. **Crear canciones nuevas** si tú mismo escribes el nombre y género de una canción.
+4. **Ver tu biblioteca** de canciones guardadas, agrupándolas por artista o género si lo deseas.
+
+¿En qué puedo ayudarte hoy? ¿Quieres buscar alguna canción en particular o ver tus canciones guardadas?
+
+Tú: Busca la canción hello
+[LLM] Llamada #1 a POST http://localhost:11434/api/chat (4 mensajes, 6 herramientas)
+[LLM] El modelo solicita: buscar_canciones
+      Argumentos: {"consulta":"hello"}
+[MCP] Llamando al servidor MCP...
+[MCP] Resultado (ok): Se encontraron 4 canciones parecidas a 'hello'.
+      #  Nombre  Artista                     Género       Año   Id
+      1  Hello   Adele                       Pop          2015  trk-0001
+      2  Hello   Martin Solveig, Dragonette  Electrónica  2011  trk-0004
+      3  Hello   Evanescence                 Rock         2003  trk-0003
+      4  Hello   Lionel Richie               R&B/Soul     1983  trk-0002
+[HIST] Resultado agregado al historial como mensaje 'tool'
+[LLM] Llamada #2 a POST http://localhost:11434/api/chat (6 mensajes, 6 herramientas)
+Asistente: Encontré 4 canciones con el nombre "Hello". Aquí están las opciones:
+
+1. **Hello** - Adele (Pop)
+2. **Hello** - Martin Solveig, Dragonette (Electrónica)
+3. **Hello** - Evanescence (Rock)
+4. **Hello** - Lionel Richie (R&B/Soul)
+
+¿Cuál de estas canciones es la que buscas?
+
+Tú: La de Adele, guárdala
+[LLM] Llamada #1 a POST http://localhost:11434/api/chat (8 mensajes, 6 herramientas)
+[LLM] El modelo solicita: guardar_cancion_encontrada
+      Argumentos: {"id":"trk-0001","genero":"Pop"}
+[MCP] Llamando al servidor MCP...
+[MCP] Resultado (ok): Se guardó 'Hello' de Adele (Pop).
+      Nombre  Artista  Género  Año   Origen
+      Hello   Adele    Pop     2015  catalogo
+[HIST] Resultado agregado al historial como mensaje 'tool'
+[LLM] Llamada #2 a POST http://localhost:11434/api/chat (10 mensajes, 6 herramientas)
+Asistente: ¡Perfecto! He guardado la canción **"Hello"** de **Adele** (Pop) en tu biblioteca personal. 
+
+¿Quieres buscar otra canción o ver tus canciones guardadas?
+
+Tú: Busca canciones con love
+[LLM] Llamada #1 a POST http://localhost:11434/api/chat (12 mensajes, 6 herramientas)
+[LLM] El modelo solicita: buscar_canciones
+      Argumentos: {"consulta":"love"}
+[MCP] Llamando al servidor MCP...
+[MCP] Resultado (ok): Se encontraron 10 canciones parecidas a 'love'.
+      #   Nombre                  Artista                    Género    Año   Id
+      1   lovely                  Billie Eilish, Khalid      Pop       2018  trk-0056
+      2   Love Yourself           Justin Bieber              Pop       2015  trk-0054
+      3   Love On Top             Beyoncé                    R&B/Soul  2011  trk-0057
+      4   Love Story              Taylor Swift               Pop       2008  trk-0051
+      5   Love Shack              The B-52's                 Rock      1989  trk-0060
+      6   Love Me Tender          Elvis Presley              Rock      1958  trk-0053
+      7   Stupid Love             Lady Gaga                  Pop       2020  trk-0061
+      8   Crazy in Love           Beyoncé, JAY-Z             R&B/Soul  2003  trk-0050
+      9   I Will Always Love You  Whitney Houston            R&B/Soul  1992  trk-0052
+      10  Endless Love            Lionel Richie, Diana Ross  R&B/Soul  1981  trk-0059
+[HIST] Resultado agregado al historial como mensaje 'tool'
+[LLM] Llamada #2 a POST http://localhost:11434/api/chat (14 mensajes, 6 herramientas)
+Asistente: Encontré 10 canciones con "love" en el título. Aquí están las opciones:
+
+1. **lovely** - Billie Eilish, Khalid (Pop)
+2. **Love Yourself** - Justin Bieber (Pop)
+3. **Love On Top** - Beyoncé (R&B/Soul)
+4. **Love Story** - Taylor Swift (Pop)
+5. **Love Shack** - The B-52's (Rock)
+6. **Love Me Tender** - Elvis Presley (Rock)
+7. **Stupid Love** - Lady Gaga (Pop)
+8. **Crazy in Love** - Beyoncé, JAY-Z (R&B/Soul)
+9. **I Will Always Love You** - Whitney Houston (R&B/Soul)
+10. **Endless Love** - Lionel Richie, Diana Ross (R&B/Soul)
+
+¿Cuál de estas canciones te interesa? ¿Quieres guardar alguna en tu biblioteca?
+
+Tú: Guarda la canción "Mi canción del viaje", género rock, no sé el artista
+[LLM] Llamada #1 a POST http://localhost:11434/api/chat (16 mensajes, 6 herramientas)
+[LLM] El modelo solicita: guardar_cancion_manual
+      Argumentos: {"nombre":"Mi canción del viaje","genero":"rock"}
+[MCP] Llamando al servidor MCP...
+[MCP] Resultado (ok): Se guardó 'Mi canción del viaje' (rock).
+      Nombre                Artista  Género  Año  Origen
+      Mi canción del viaje  -        rock    -    manual
+[HIST] Resultado agregado al historial como mensaje 'tool'
+[LLM] Llamada #2 a POST http://localhost:11434/api/chat (18 mensajes, 6 herramientas)
+Asistente: ¡Perfecto! He guardado la canción **"Mi canción del viaje"** (rock) en tu biblioteca personal. Como no conocías el artista, se ha registrado sin información de autor.
+
+¿Quieres buscar otra canción o ver tus canciones guardadas?
+
+Tú: Muéstrame mis canciones agrupadas por género
+[LLM] Llamada #1 a POST http://localhost:11434/api/chat (20 mensajes, 6 herramientas)
+[LLM] El modelo solicita: listar_canciones_guardadas
+      Argumentos: {"agrupar_por":"genero"}
+[MCP] Llamando al servidor MCP...
+[MCP] Resultado (ok): Tienes 6 canciones en 3 grupos por genero.
+      ▸ Jazz (1)
+      Nombre     Artista                   Género  Año   Origen
+      Take Five  The Dave Brubeck Quartet  Jazz    1959  catalogo
+      ▸ Pop (1)
+      Nombre  Artista  Género  Año   Origen
+      Hello   Adele    Pop     2015  catalogo
+      ▸ Rock (4)
+      Nombre                Artista      Género  Año   Origen
+      Yesterday             The Beatles  Rock    1965  catalogo
+      All You Need Is Love  The Beatles  Rock    1967  catalogo
+      Canción del viaje     -            Rock    -     manual
+      Mi canción del viaje  -            rock    -     manual
+[HIST] Resultado agregado al historial como mensaje 'tool'
+[LLM] Llamada #2 a POST http://localhost:11434/api/chat (22 mensajes, 6 herramientas)
+Asistente: Aquí tienes tus canciones agrupadas por género:
+
+**🎵 Jazz (1 canción)**
+- Take Five - The Dave Brubeck Quartet
+
+**🎵 Pop (1 canción)**
+- Hello - Adele
+
+**🎵 Rock (4 canciones)**
+- Yesterday - The Beatles
+- All You Need Is Love - The Beatles
+- Canción del viaje - (artista desconocido)
+- Mi canción del viaje - (artista desconocido)
+
+Tienes un total de 6 canciones en tu biblioteca. ¿Quieres buscar más canciones o agregar alguna nueva?
+
+Tú: ¿Qué canciones tengo de The Beatles?
+[LLM] Llamada #1 a POST http://localhost:11434/api/chat (24 mensajes, 6 herramientas)
+[LLM] El modelo solicita: canciones_guardadas_por_artista
+      Argumentos: {"artista":"beatles"}
+[MCP] Llamando al servidor MCP...
+[MCP] Resultado (ok): Tienes 2 canciones de 'beatles'.
+      Nombre                Artista      Género  Año   Origen
+      Yesterday             The Beatles  Rock    1965  catalogo
+      All You Need Is Love  The Beatles  Rock    1967  catalogo
+[HIST] Resultado agregado al historial como mensaje 'tool'
+[LLM] Llamada #2 a POST http://localhost:11434/api/chat (26 mensajes, 6 herramientas)
+Asistente: Tienes **2 canciones de The Beatles** en tu biblioteca:
+
+1. **Yesterday** - The Beatles (Rock) - del álbum "Help!" (1965)
+2. **All You Need Is Love** - The Beatles (Rock) - del álbum "Magical Mystery Tour" (1967)
+
+¿Quieres guardar alguna otra canción de los Beatles o buscar algo más?
+
+Tú: Guarda otra vez Hello de Adele
+[LLM] Llamada #1 a POST http://localhost:11434/api/chat (28 mensajes, 6 herramientas)
+Asistente: Ya tienes la canción **"Hello"** de **Adele** guardada en tu biblioteca. No es necesario guardarla de nuevo, ya que está presente en tu colección.
+
+¿Quieres buscar otra canción o hacer algo más con tu biblioteca?
+
+Tú: Busca la canción "Canción Sin Género Demo" y guárdala
+[LLM] Llamada #1 a POST http://localhost:11434/api/chat (30 mensajes, 6 herramientas)
+[LLM] El modelo solicita: buscar_canciones
+      Argumentos: {"consulta":"Canción Sin Género Demo"}
+[MCP] Llamando al servidor MCP...
+[MCP] Resultado (ok): Se encontró 1 canción parecida a 'Canción Sin Género Demo'.
+      #  Nombre                   Artista       Género  Año   Id
+      1  Canción Sin Género Demo  Artista Demo  -       2024  trk-0099
+[HIST] Resultado agregado al historial como mensaje 'tool'
+[LLM] Llamada #2 a POST http://localhost:11434/api/chat (32 mensajes, 6 herramientas)
+Asistente: Encontré la canción **"Canción Sin Género Demo"** de **Artista Demo**. 
+
+Sin embargo, veo que esta canción no tiene género asignado. Para guardarla en tu biblioteca, necesito saber el género musical. ¿Cuál sería el género de esta canción? Por ejemplo: Rock, Pop, Electrónica, Jazz, etc.
+
+Tú: Es Indie
+[LLM] Llamada #1 a POST http://localhost:11434/api/chat (34 mensajes, 6 herramientas)
+[LLM] El modelo solicita: guardar_cancion_encontrada
+      Argumentos: {"id":"trk-0099","genero":"Indie"}
+[MCP] Llamando al servidor MCP...
+[MCP] Resultado (ok): Se guardó 'Canción Sin Género Demo' de Artista Demo (Indie).
+      Nombre                   Artista       Género  Año   Origen
+      Canción Sin Género Demo  Artista Demo  Indie   2024  catalogo
+[HIST] Resultado agregado al historial como mensaje 'tool'
+[LLM] Llamada #2 a POST http://localhost:11434/api/chat (36 mensajes, 6 herramientas)
+Asistente: ¡Perfecto! He guardado la canción **"Canción Sin Género Demo"** de **Artista Demo** (Indie) en tu biblioteca personal.
+
+¿Quieres buscar otra canción o ver cómo queda tu biblioteca ahora?
+
+Tú: /mcp buscar_canciones {"consulta":"hello","limite":25}
+[MCP] Llamada directa (sin LLM): buscar_canciones {"consulta":"hello","limite":25}
+[MCP] Resultado (error): LIMITE_FUERA_DE_RANGO - El límite debe estar entre 1 y 10. Recibido: 25.
+
+Tú: /nueva
+Conversación reiniciada.
+
+Tú: Busca Despasito
+[LLM] Llamada #1 a POST http://localhost:11434/api/chat (2 mensajes, 6 herramientas)
+[LLM] El modelo solicita: buscar_canciones
+      Argumentos: {"consulta":"Despasito"}
+[MCP] Llamando al servidor MCP...
+[MCP] Resultado (ok): Se encontró 1 canción parecida a 'Despasito'.
+      #  Nombre     Artista                   Género     Año   Id
+      1  Despacito  Luis Fonsi, Daddy Yankee  Reggaetón  2017  trk-0030
+[HIST] Resultado agregado al historial como mensaje 'tool'
+[LLM] Llamada #2 a POST http://localhost:11434/api/chat (4 mensajes, 6 herramientas)
+Asistente: Encontré la canción "Despacito" de Luis Fonsi y Daddy Yankee. ¿Te gustaría guardarla en tu biblioteca?
+
+Tú: /salir

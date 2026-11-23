@@ -1,0 +1,21 @@
+# Evidencia 3: descubrimiento de herramientas MCP (al arrancar y con /herramientas)
+
+Conectando al servidor MCP... conectado.
+Herramientas MCP descubiertas (6):
+  - buscar_canciones: Busca canciones en el catálogo musical por nombre, y opcionalmente por artista, por ejemplo 'hello adele'. Devuelve como máximo 10 opciones numeradas. Úsala cuando el usuario quiera encontrar una canción; después pregúntale cuál de las opciones es la que busca.
+  - guardar_cancion_encontrada: Guarda en la biblioteca del usuario una canción que salió en una búsqueda previa. Requiere el 'id' exacto del resultado elegido por el usuario.
+  - guardar_cancion_manual: Guarda una canción escrita por el usuario sin buscarla en el catálogo. 'nombre' y 'genero' son obligatorios; 'artista' es opcional y se puede omitir.
+  - listar_canciones_guardadas: Lista las canciones guardadas en la biblioteca del usuario. Puede agruparlas por artista o por género.
+  - canciones_guardadas_por_artista: Devuelve las canciones guardadas de un artista. No distingue mayúsculas ni acentos y acepta parte del nombre.
+  - canciones_guardadas_por_genero: Devuelve las canciones guardadas de un género. No distingue mayúsculas ni acentos.
+Escribe tu mensaje. Comandos: /ayuda /herramientas /config /nueva /debug /mcp /salir
+
+Tú: /herramientas
+Herramientas MCP descubiertas (6):
+  - buscar_canciones: Busca canciones en el catálogo musical por nombre, y opcionalmente por artista, por ejemplo 'hello adele'. Devuelve como máximo 10 opciones numeradas. Úsala cuando el usuario quiera encontrar una canción; después pregúntale cuál de las opciones es la que busca.
+  - guardar_cancion_encontrada: Guarda en la biblioteca del usuario una canción que salió en una búsqueda previa. Requiere el 'id' exacto del resultado elegido por el usuario.
+  - guardar_cancion_manual: Guarda una canción escrita por el usuario sin buscarla en el catálogo. 'nombre' y 'genero' son obligatorios; 'artista' es opcional y se puede omitir.
+  - listar_canciones_guardadas: Lista las canciones guardadas en la biblioteca del usuario. Puede agruparlas por artista o por género.
+  - canciones_guardadas_por_artista: Devuelve las canciones guardadas de un artista. No distingue mayúsculas ni acentos y acepta parte del nombre.
+  - canciones_guardadas_por_genero: Devuelve las canciones guardadas de un género. No distingue mayúsculas ni acentos.
+

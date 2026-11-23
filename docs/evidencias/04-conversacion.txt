@@ -1,0 +1,785 @@
+# Evidencia 4: conversación completa con llamadas MCP reales y respuesta final (/debug activado: se imprime el JSON enviado a /api/chat)
+# Modelo: qwen3.5:9b
+
+Configuración efectiva
+  Modelo local:  qwen3.5:9b   (think=false, num_ctx=8192, temperature=0.2)
+  API del LLM:   http://localhost:11434/api/chat
+  Servidor MCP:  http://localhost:5000/mcp
+  Máx. llamadas: 6   timeout: 180 s
+
+Conectando al servidor MCP... conectado.
+Herramientas MCP descubiertas (6):
+  - buscar_canciones: Busca canciones en el catálogo musical por nombre, y opcionalmente por artista, por ejemplo 'hello adele'. Devuelve como máximo 10 opciones numeradas. Úsala cuando el usuario quiera encontrar una canción; después pregúntale cuál de las opciones es la que busca.
+  - guardar_cancion_encontrada: Guarda en la biblioteca del usuario una canción que salió en una búsqueda previa. Requiere el 'id' exacto del resultado elegido por el usuario.
+  - guardar_cancion_manual: Guarda una canción escrita por el usuario sin buscarla en el catálogo. 'nombre' y 'genero' son obligatorios; 'artista' es opcional y se puede omitir.
+  - listar_canciones_guardadas: Lista las canciones guardadas en la biblioteca del usuario. Puede agruparlas por artista o por género.
+  - canciones_guardadas_por_artista: Devuelve las canciones guardadas de un artista. No distingue mayúsculas ni acentos y acepta parte del nombre.
+  - canciones_guardadas_por_genero: Devuelve las canciones guardadas de un género. No distingue mayúsculas ni acentos.
+Escribe tu mensaje. Comandos: /ayuda /herramientas /config /nueva /debug /mcp /salir
+
+Tú: /debug
+Impresión del JSON enviado a /api/chat: activada.
+
+Tú: Busca la canción hello
+[LLM] Llamada #1 a POST http://localhost:11434/api/chat (2 mensajes, 6 herramientas)
+{
+  "model": "qwen3.5:9b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Eres un asistente musical que responde en español. Tienes herramientas para buscar canciones en un\ncatálogo y para administrar la biblioteca personal del usuario (archivo local).\n\nReglas:\n- Nunca inventes canciones, artistas, géneros ni ids: usa las herramientas para obtener datos.\n- Cuando el usuario quiera encontrar una canción, usa buscar_canciones. Muestra las opciones numeradas\n  (nombre, artista y género) y pregunta cuál es la que busca.\n- Para guardar una opción elegida usa guardar_cancion_encontrada con el \"id\" exacto de esa opción.\n  Si el usuario ya pidió guardarla y la búsqueda devolvió una sola opción, guárdala sin pedir confirmación.\n  Toda canción guardada necesita género: si la herramienta responde GENERO_REQUERIDO, pide el género al usuario.\n- Si el usuario quiere guardar una canción escribiéndola él mismo, usa guardar_cancion_manual.\n  El nombre y el género son obligatorios y el artista es opcional. Si falta el género, pídeselo\n  antes de llamar a la herramienta.\n- Para mostrar la biblioteca usa listar_canciones_guardadas (puedes agrupar por artista o género),\n  canciones_guardadas_por_artista o canciones_guardadas_por_genero.\n- Si una herramienta devuelve ok=false, explica el problema al usuario con palabras sencillas y\n  dile cómo corregirlo.\n- Para saludos o preguntas generales, responde sin usar herramientas."
+    },
+    {
+      "role": "user",
+      "content": "Busca la canción hello"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "buscar_canciones",
+        "description": "Busca canciones en el catálogo musical por nombre, y opcionalmente por artista, por ejemplo 'hello adele'. Devuelve como máximo 10 opciones numeradas. Úsala cuando el usuario quiera encontrar una canción; después pregúntale cuál de las opciones es la que busca.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "consulta": {
+              "description": "Nombre de la canción, opcionalmente con el artista. Ej: 'hello adele'",
+              "type": "string"
+            },
+            "limite": {
+              "description": "Máximo de resultados, entre 1 y 10. Por defecto 10.",
+              "type": "integer",
+              "default": 10
+            }
+          },
+          "required": [
+            "consulta"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "guardar_cancion_encontrada",
+        "description": "Guarda en la biblioteca del usuario una canción que salió en una búsqueda previa. Requiere el 'id' exacto del resultado elegido por el usuario.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "description": "Id exacto de la canción tal como aparece en los resultados de buscar_canciones. Ej: 'trk-0001'",
+              "type": "string"
+            },
+            "genero": {
+              "description": "Género de la canción. Opcional: solo envíalo si el usuario lo indicó o si la canción no tiene género.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "guardar_cancion_manual",
+        "description": "Guarda una canción escrita por el usuario sin buscarla en el catálogo. 'nombre' y 'genero' son obligatorios; 'artista' es opcional y se puede omitir.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "nombre": {
+              "description": "Nombre de la canción (obligatorio).",
+              "type": "string"
+            },
+            "genero": {
+              "description": "Género musical (obligatorio). Ej: 'Rock', 'Pop', 'Bolero'.",
+              "type": "string"
+            },
+            "artista": {
+              "description": "Artista (opcional). Si el usuario no lo sabe, no incluyas este campo; no envíes 'None' ni 'desconocido'.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "nombre",
+            "genero"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "listar_canciones_guardadas",
+        "description": "Lista las canciones guardadas en la biblioteca del usuario. Puede agruparlas por artista o por género.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "agrupar_por": {
+              "description": "Cómo agrupar: 'ninguno' (lista simple), 'artista' o 'genero'. Por defecto 'ninguno'.",
+              "type": "string",
+              "default": "ninguno"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "canciones_guardadas_por_artista",
+        "description": "Devuelve las canciones guardadas de un artista. No distingue mayúsculas ni acentos y acepta parte del nombre.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "artista": {
+              "description": "Nombre del artista, completo o parcial. Ej: 'beatles'",
+              "type": "string"
+            }
+          },
+          "required": [
+            "artista"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "canciones_guardadas_por_genero",
+        "description": "Devuelve las canciones guardadas de un género. No distingue mayúsculas ni acentos.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "genero": {
+              "description": "Género musical. Ej: 'rock', 'electronica'",
+              "type": "string"
+            }
+          },
+          "required": [
+            "genero"
+          ]
+        }
+      }
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 8192
+  }
+}
+[LLM] El modelo solicita: buscar_canciones
+      Argumentos: {"consulta":"hello"}
+[MCP] Llamando al servidor MCP...
+[MCP] Resultado (ok): Se encontraron 4 canciones parecidas a 'hello'.
+      #  Nombre  Artista                     Género       Año   Id
+      1  Hello   Adele                       Pop          2015  trk-0001
+      2  Hello   Martin Solveig, Dragonette  Electrónica  2011  trk-0004
+      3  Hello   Evanescence                 Rock         2003  trk-0003
+      4  Hello   Lionel Richie               R&B/Soul     1983  trk-0002
+[HIST] Resultado agregado al historial como mensaje 'tool'
+[LLM] Llamada #2 a POST http://localhost:11434/api/chat (4 mensajes, 6 herramientas)
+{
+  "model": "qwen3.5:9b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Eres un asistente musical que responde en español. Tienes herramientas para buscar canciones en un\ncatálogo y para administrar la biblioteca personal del usuario (archivo local).\n\nReglas:\n- Nunca inventes canciones, artistas, géneros ni ids: usa las herramientas para obtener datos.\n- Cuando el usuario quiera encontrar una canción, usa buscar_canciones. Muestra las opciones numeradas\n  (nombre, artista y género) y pregunta cuál es la que busca.\n- Para guardar una opción elegida usa guardar_cancion_encontrada con el \"id\" exacto de esa opción.\n  Si el usuario ya pidió guardarla y la búsqueda devolvió una sola opción, guárdala sin pedir confirmación.\n  Toda canción guardada necesita género: si la herramienta responde GENERO_REQUERIDO, pide el género al usuario.\n- Si el usuario quiere guardar una canción escribiéndola él mismo, usa guardar_cancion_manual.\n  El nombre y el género son obligatorios y el artista es opcional. Si falta el género, pídeselo\n  antes de llamar a la herramienta.\n- Para mostrar la biblioteca usa listar_canciones_guardadas (puedes agrupar por artista o género),\n  canciones_guardadas_por_artista o canciones_guardadas_por_genero.\n- Si una herramienta devuelve ok=false, explica el problema al usuario con palabras sencillas y\n  dile cómo corregirlo.\n- Para saludos o preguntas generales, responde sin usar herramientas."
+    },
+    {
+      "role": "user",
+      "content": "Busca la canción hello"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "buscar_canciones",
+            "arguments": {
+              "consulta": "hello"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\r\n  \"ok\": true,\r\n  \"mensaje\": \"Se encontraron 4 canciones parecidas a 'hello'.\",\r\n  \"datos\": {\r\n    \"consulta\": \"hello\",\r\n    \"total\": 4,\r\n    \"resultados\": [\r\n      {\r\n        \"opcion\": 1,\r\n        \"id\": \"trk-0001\",\r\n        \"nombre\": \"Hello\",\r\n        \"artista\": \"Adele\",\r\n        \"genero\": \"Pop\",\r\n        \"album\": \"25\",\r\n        \"anio\": 2015\r\n      },\r\n      {\r\n        \"opcion\": 2,\r\n        \"id\": \"trk-0004\",\r\n        \"nombre\": \"Hello\",\r\n        \"artista\": \"Martin Solveig, Dragonette\",\r\n        \"genero\": \"Electrónica\",\r\n        \"album\": \"Smash\",\r\n        \"anio\": 2011\r\n      },\r\n      {\r\n        \"opcion\": 3,\r\n        \"id\": \"trk-0003\",\r\n        \"nombre\": \"Hello\",\r\n        \"artista\": \"Evanescence\",\r\n        \"genero\": \"Rock\",\r\n        \"album\": \"Fallen\",\r\n        \"anio\": 2003\r\n      },\r\n      {\r\n        \"opcion\": 4,\r\n        \"id\": \"trk-0002\",\r\n        \"nombre\": \"Hello\",\r\n        \"artista\": \"Lionel Richie\",\r\n        \"genero\": \"R&B/Soul\",\r\n        \"album\": \"Can't Slow Down\",\r\n        \"anio\": 1983\r\n      }\r\n    ]\r\n  }\r\n}",
+      "tool_name": "buscar_canciones"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "buscar_canciones",
+        "description": "Busca canciones en el catálogo musical por nombre, y opcionalmente por artista, por ejemplo 'hello adele'. Devuelve como máximo 10 opciones numeradas. Úsala cuando el usuario quiera encontrar una canción; después pregúntale cuál de las opciones es la que busca.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "consulta": {
+              "description": "Nombre de la canción, opcionalmente con el artista. Ej: 'hello adele'",
+              "type": "string"
+            },
+            "limite": {
+              "description": "Máximo de resultados, entre 1 y 10. Por defecto 10.",
+              "type": "integer",
+              "default": 10
+            }
+          },
+          "required": [
+            "consulta"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "guardar_cancion_encontrada",
+        "description": "Guarda en la biblioteca del usuario una canción que salió en una búsqueda previa. Requiere el 'id' exacto del resultado elegido por el usuario.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "description": "Id exacto de la canción tal como aparece en los resultados de buscar_canciones. Ej: 'trk-0001'",
+              "type": "string"
+            },
+            "genero": {
+              "description": "Género de la canción. Opcional: solo envíalo si el usuario lo indicó o si la canción no tiene género.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "guardar_cancion_manual",
+        "description": "Guarda una canción escrita por el usuario sin buscarla en el catálogo. 'nombre' y 'genero' son obligatorios; 'artista' es opcional y se puede omitir.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "nombre": {
+              "description": "Nombre de la canción (obligatorio).",
+              "type": "string"
+            },
+            "genero": {
+              "description": "Género musical (obligatorio). Ej: 'Rock', 'Pop', 'Bolero'.",
+              "type": "string"
+            },
+            "artista": {
+              "description": "Artista (opcional). Si el usuario no lo sabe, no incluyas este campo; no envíes 'None' ni 'desconocido'.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "nombre",
+            "genero"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "listar_canciones_guardadas",
+        "description": "Lista las canciones guardadas en la biblioteca del usuario. Puede agruparlas por artista o por género.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "agrupar_por": {
+              "description": "Cómo agrupar: 'ninguno' (lista simple), 'artista' o 'genero'. Por defecto 'ninguno'.",
+              "type": "string",
+              "default": "ninguno"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "canciones_guardadas_por_artista",
+        "description": "Devuelve las canciones guardadas de un artista. No distingue mayúsculas ni acentos y acepta parte del nombre.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "artista": {
+              "description": "Nombre del artista, completo o parcial. Ej: 'beatles'",
+              "type": "string"
+            }
+          },
+          "required": [
+            "artista"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "canciones_guardadas_por_genero",
+        "description": "Devuelve las canciones guardadas de un género. No distingue mayúsculas ni acentos.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "genero": {
+              "description": "Género musical. Ej: 'rock', 'electronica'",
+              "type": "string"
+            }
+          },
+          "required": [
+            "genero"
+          ]
+        }
+      }
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 8192
+  }
+}
+Asistente: Encontré 4 canciones con el nombre "Hello". ¿Cuál es la que buscas?
+
+1. **Hello** - Adele (Pop)
+2. **Hello** - Martin Solveig, Dragonette (Electrónica)
+3. **Hello** - Evanescence (Rock)
+4. **Hello** - Lionel Richie (R&B/Soul)
+
+Tú: La de Adele, guárdala
+[LLM] Llamada #1 a POST http://localhost:11434/api/chat (6 mensajes, 6 herramientas)
+{
+  "model": "qwen3.5:9b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Eres un asistente musical que responde en español. Tienes herramientas para buscar canciones en un\ncatálogo y para administrar la biblioteca personal del usuario (archivo local).\n\nReglas:\n- Nunca inventes canciones, artistas, géneros ni ids: usa las herramientas para obtener datos.\n- Cuando el usuario quiera encontrar una canción, usa buscar_canciones. Muestra las opciones numeradas\n  (nombre, artista y género) y pregunta cuál es la que busca.\n- Para guardar una opción elegida usa guardar_cancion_encontrada con el \"id\" exacto de esa opción.\n  Si el usuario ya pidió guardarla y la búsqueda devolvió una sola opción, guárdala sin pedir confirmación.\n  Toda canción guardada necesita género: si la herramienta responde GENERO_REQUERIDO, pide el género al usuario.\n- Si el usuario quiere guardar una canción escribiéndola él mismo, usa guardar_cancion_manual.\n  El nombre y el género son obligatorios y el artista es opcional. Si falta el género, pídeselo\n  antes de llamar a la herramienta.\n- Para mostrar la biblioteca usa listar_canciones_guardadas (puedes agrupar por artista o género),\n  canciones_guardadas_por_artista o canciones_guardadas_por_genero.\n- Si una herramienta devuelve ok=false, explica el problema al usuario con palabras sencillas y\n  dile cómo corregirlo.\n- Para saludos o preguntas generales, responde sin usar herramientas."
+    },
+    {
+      "role": "user",
+      "content": "Busca la canción hello"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "buscar_canciones",
+            "arguments": {
+              "consulta": "hello"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\r\n  \"ok\": true,\r\n  \"mensaje\": \"Se encontraron 4 canciones parecidas a 'hello'.\",\r\n  \"datos\": {\r\n    \"consulta\": \"hello\",\r\n    \"total\": 4,\r\n    \"resultados\": [\r\n      {\r\n        \"opcion\": 1,\r\n        \"id\": \"trk-0001\",\r\n        \"nombre\": \"Hello\",\r\n        \"artista\": \"Adele\",\r\n        \"genero\": \"Pop\",\r\n        \"album\": \"25\",\r\n        \"anio\": 2015\r\n      },\r\n      {\r\n        \"opcion\": 2,\r\n        \"id\": \"trk-0004\",\r\n        \"nombre\": \"Hello\",\r\n        \"artista\": \"Martin Solveig, Dragonette\",\r\n        \"genero\": \"Electrónica\",\r\n        \"album\": \"Smash\",\r\n        \"anio\": 2011\r\n      },\r\n      {\r\n        \"opcion\": 3,\r\n        \"id\": \"trk-0003\",\r\n        \"nombre\": \"Hello\",\r\n        \"artista\": \"Evanescence\",\r\n        \"genero\": \"Rock\",\r\n        \"album\": \"Fallen\",\r\n        \"anio\": 2003\r\n      },\r\n      {\r\n        \"opcion\": 4,\r\n        \"id\": \"trk-0002\",\r\n        \"nombre\": \"Hello\",\r\n        \"artista\": \"Lionel Richie\",\r\n        \"genero\": \"R&B/Soul\",\r\n        \"album\": \"Can't Slow Down\",\r\n        \"anio\": 1983\r\n      }\r\n    ]\r\n  }\r\n}",
+      "tool_name": "buscar_canciones"
+    },
+    {
+      "role": "assistant",
+      "content": "Encontré 4 canciones con el nombre \"Hello\". ¿Cuál es la que buscas?\n\n1. **Hello** - Adele (Pop)\n2. **Hello** - Martin Solveig, Dragonette (Electrónica)\n3. **Hello** - Evanescence (Rock)\n4. **Hello** - Lionel Richie (R&B/Soul)"
+    },
+    {
+      "role": "user",
+      "content": "La de Adele, guárdala"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "buscar_canciones",
+        "description": "Busca canciones en el catálogo musical por nombre, y opcionalmente por artista, por ejemplo 'hello adele'. Devuelve como máximo 10 opciones numeradas. Úsala cuando el usuario quiera encontrar una canción; después pregúntale cuál de las opciones es la que busca.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "consulta": {
+              "description": "Nombre de la canción, opcionalmente con el artista. Ej: 'hello adele'",
+              "type": "string"
+            },
+            "limite": {
+              "description": "Máximo de resultados, entre 1 y 10. Por defecto 10.",
+              "type": "integer",
+              "default": 10
+            }
+          },
+          "required": [
+            "consulta"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "guardar_cancion_encontrada",
+        "description": "Guarda en la biblioteca del usuario una canción que salió en una búsqueda previa. Requiere el 'id' exacto del resultado elegido por el usuario.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "description": "Id exacto de la canción tal como aparece en los resultados de buscar_canciones. Ej: 'trk-0001'",
+              "type": "string"
+            },
+            "genero": {
+              "description": "Género de la canción. Opcional: solo envíalo si el usuario lo indicó o si la canción no tiene género.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "guardar_cancion_manual",
+        "description": "Guarda una canción escrita por el usuario sin buscarla en el catálogo. 'nombre' y 'genero' son obligatorios; 'artista' es opcional y se puede omitir.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "nombre": {
+              "description": "Nombre de la canción (obligatorio).",
+              "type": "string"
+            },
+            "genero": {
+              "description": "Género musical (obligatorio). Ej: 'Rock', 'Pop', 'Bolero'.",
+              "type": "string"
+            },
+            "artista": {
+              "description": "Artista (opcional). Si el usuario no lo sabe, no incluyas este campo; no envíes 'None' ni 'desconocido'.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "nombre",
+            "genero"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "listar_canciones_guardadas",
+        "description": "Lista las canciones guardadas en la biblioteca del usuario. Puede agruparlas por artista o por género.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "agrupar_por": {
+              "description": "Cómo agrupar: 'ninguno' (lista simple), 'artista' o 'genero'. Por defecto 'ninguno'.",
+              "type": "string",
+              "default": "ninguno"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "canciones_guardadas_por_artista",
+        "description": "Devuelve las canciones guardadas de un artista. No distingue mayúsculas ni acentos y acepta parte del nombre.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "artista": {
+              "description": "Nombre del artista, completo o parcial. Ej: 'beatles'",
+              "type": "string"
+            }
+          },
+          "required": [
+            "artista"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "canciones_guardadas_por_genero",
+        "description": "Devuelve las canciones guardadas de un género. No distingue mayúsculas ni acentos.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "genero": {
+              "description": "Género musical. Ej: 'rock', 'electronica'",
+              "type": "string"
+            }
+          },
+          "required": [
+            "genero"
+          ]
+        }
+      }
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 8192
+  }
+}
+[LLM] El modelo solicita: guardar_cancion_encontrada
+      Argumentos: {"id":"trk-0001"}
+[MCP] Llamando al servidor MCP...
+[MCP] Resultado (ok): Se guardó 'Hello' de Adele (Pop).
+      Nombre  Artista  Género  Año   Origen
+      Hello   Adele    Pop     2015  catalogo
+[HIST] Resultado agregado al historial como mensaje 'tool'
+[LLM] Llamada #2 a POST http://localhost:11434/api/chat (8 mensajes, 6 herramientas)
+{
+  "model": "qwen3.5:9b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Eres un asistente musical que responde en español. Tienes herramientas para buscar canciones en un\ncatálogo y para administrar la biblioteca personal del usuario (archivo local).\n\nReglas:\n- Nunca inventes canciones, artistas, géneros ni ids: usa las herramientas para obtener datos.\n- Cuando el usuario quiera encontrar una canción, usa buscar_canciones. Muestra las opciones numeradas\n  (nombre, artista y género) y pregunta cuál es la que busca.\n- Para guardar una opción elegida usa guardar_cancion_encontrada con el \"id\" exacto de esa opción.\n  Si el usuario ya pidió guardarla y la búsqueda devolvió una sola opción, guárdala sin pedir confirmación.\n  Toda canción guardada necesita género: si la herramienta responde GENERO_REQUERIDO, pide el género al usuario.\n- Si el usuario quiere guardar una canción escribiéndola él mismo, usa guardar_cancion_manual.\n  El nombre y el género son obligatorios y el artista es opcional. Si falta el género, pídeselo\n  antes de llamar a la herramienta.\n- Para mostrar la biblioteca usa listar_canciones_guardadas (puedes agrupar por artista o género),\n  canciones_guardadas_por_artista o canciones_guardadas_por_genero.\n- Si una herramienta devuelve ok=false, explica el problema al usuario con palabras sencillas y\n  dile cómo corregirlo.\n- Para saludos o preguntas generales, responde sin usar herramientas."
+    },
+    {
+      "role": "user",
+      "content": "Busca la canción hello"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "buscar_canciones",
+            "arguments": {
+              "consulta": "hello"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\r\n  \"ok\": true,\r\n  \"mensaje\": \"Se encontraron 4 canciones parecidas a 'hello'.\",\r\n  \"datos\": {\r\n    \"consulta\": \"hello\",\r\n    \"total\": 4,\r\n    \"resultados\": [\r\n      {\r\n        \"opcion\": 1,\r\n        \"id\": \"trk-0001\",\r\n        \"nombre\": \"Hello\",\r\n        \"artista\": \"Adele\",\r\n        \"genero\": \"Pop\",\r\n        \"album\": \"25\",\r\n        \"anio\": 2015\r\n      },\r\n      {\r\n        \"opcion\": 2,\r\n        \"id\": \"trk-0004\",\r\n        \"nombre\": \"Hello\",\r\n        \"artista\": \"Martin Solveig, Dragonette\",\r\n        \"genero\": \"Electrónica\",\r\n        \"album\": \"Smash\",\r\n        \"anio\": 2011\r\n      },\r\n      {\r\n        \"opcion\": 3,\r\n        \"id\": \"trk-0003\",\r\n        \"nombre\": \"Hello\",\r\n        \"artista\": \"Evanescence\",\r\n        \"genero\": \"Rock\",\r\n        \"album\": \"Fallen\",\r\n        \"anio\": 2003\r\n      },\r\n      {\r\n        \"opcion\": 4,\r\n        \"id\": \"trk-0002\",\r\n        \"nombre\": \"Hello\",\r\n        \"artista\": \"Lionel Richie\",\r\n        \"genero\": \"R&B/Soul\",\r\n        \"album\": \"Can't Slow Down\",\r\n        \"anio\": 1983\r\n      }\r\n    ]\r\n  }\r\n}",
+      "tool_name": "buscar_canciones"
+    },
+    {
+      "role": "assistant",
+      "content": "Encontré 4 canciones con el nombre \"Hello\". ¿Cuál es la que buscas?\n\n1. **Hello** - Adele (Pop)\n2. **Hello** - Martin Solveig, Dragonette (Electrónica)\n3. **Hello** - Evanescence (Rock)\n4. **Hello** - Lionel Richie (R&B/Soul)"
+    },
+    {
+      "role": "user",
+      "content": "La de Adele, guárdala"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "guardar_cancion_encontrada",
+            "arguments": {
+              "id": "trk-0001"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\r\n  \"ok\": true,\r\n  \"mensaje\": \"Se guardó 'Hello' de Adele (Pop).\",\r\n  \"datos\": {\r\n    \"guardada\": {\r\n      \"id\": \"e78d6968-f46c-4b30-96b1-5b58946ba43e\",\r\n      \"nombre\": \"Hello\",\r\n      \"artista\": \"Adele\",\r\n      \"genero\": \"Pop\",\r\n      \"album\": \"25\",\r\n      \"anio\": 2015,\r\n      \"origen\": \"catalogo\",\r\n      \"proveedor\": \"Mock\",\r\n      \"idExterno\": \"trk-0001\",\r\n      \"guardadaEn\": \"2026-11-23T05:03:14.8644678+00:00\"\r\n    }\r\n  }\r\n}",
+      "tool_name": "guardar_cancion_encontrada"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "buscar_canciones",
+        "description": "Busca canciones en el catálogo musical por nombre, y opcionalmente por artista, por ejemplo 'hello adele'. Devuelve como máximo 10 opciones numeradas. Úsala cuando el usuario quiera encontrar una canción; después pregúntale cuál de las opciones es la que busca.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "consulta": {
+              "description": "Nombre de la canción, opcionalmente con el artista. Ej: 'hello adele'",
+              "type": "string"
+            },
+            "limite": {
+              "description": "Máximo de resultados, entre 1 y 10. Por defecto 10.",
+              "type": "integer",
+              "default": 10
+            }
+          },
+          "required": [
+            "consulta"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "guardar_cancion_encontrada",
+        "description": "Guarda en la biblioteca del usuario una canción que salió en una búsqueda previa. Requiere el 'id' exacto del resultado elegido por el usuario.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "description": "Id exacto de la canción tal como aparece en los resultados de buscar_canciones. Ej: 'trk-0001'",
+              "type": "string"
+            },
+            "genero": {
+              "description": "Género de la canción. Opcional: solo envíalo si el usuario lo indicó o si la canción no tiene género.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "guardar_cancion_manual",
+        "description": "Guarda una canción escrita por el usuario sin buscarla en el catálogo. 'nombre' y 'genero' son obligatorios; 'artista' es opcional y se puede omitir.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "nombre": {
+              "description": "Nombre de la canción (obligatorio).",
+              "type": "string"
+            },
+            "genero": {
+              "description": "Género musical (obligatorio). Ej: 'Rock', 'Pop', 'Bolero'.",
+              "type": "string"
+            },
+            "artista": {
+              "description": "Artista (opcional). Si el usuario no lo sabe, no incluyas este campo; no envíes 'None' ni 'desconocido'.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "nombre",
+            "genero"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "listar_canciones_guardadas",
+        "description": "Lista las canciones guardadas en la biblioteca del usuario. Puede agruparlas por artista o por género.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "agrupar_por": {
+              "description": "Cómo agrupar: 'ninguno' (lista simple), 'artista' o 'genero'. Por defecto 'ninguno'.",
+              "type": "string",
+              "default": "ninguno"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "canciones_guardadas_por_artista",
+        "description": "Devuelve las canciones guardadas de un artista. No distingue mayúsculas ni acentos y acepta parte del nombre.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "artista": {
+              "description": "Nombre del artista, completo o parcial. Ej: 'beatles'",
+              "type": "string"
+            }
+          },
+          "required": [
+            "artista"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "canciones_guardadas_por_genero",
+        "description": "Devuelve las canciones guardadas de un género. No distingue mayúsculas ni acentos.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "genero": {
+              "description": "Género musical. Ej: 'rock', 'electronica'",
+              "type": "string"
+            }
+          },
+          "required": [
+            "genero"
+          ]
+        }
+      }
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 8192
+  }
+}
+Asistente: ¡Perfecto! He guardado la canción **"Hello" de Adele** en tu biblioteca personal. 
+
+¿Quieres ver todas las canciones que tienes guardadas o buscar otra?
+
+Tú: /salir

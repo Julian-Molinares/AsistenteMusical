@@ -1,0 +1,139 @@
+# Evidencia 1: servidor MCP iniciado y accesible
+# > dotnet run --project src/AsistenteMusical.McpServer
+
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5000
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: c:\Users\julij\Desktop\Code_Work\Ingenieria Web\AsistenteMusical\src\AsistenteMusical.McpServer
+════════════════════════════════════════
+ Servidor MCP - Asistente Musical
+ URL MCP:       http://localhost:5000/mcp
+ Proveedor:     Mock
+ Herramientas (6):
+   - buscar_canciones
+   - guardar_cancion_encontrada
+   - guardar_cancion_manual
+   - listar_canciones_guardadas
+   - canciones_guardadas_por_artista
+   - canciones_guardadas_por_genero
+════════════════════════════════════════
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'server/discover' request handler called.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'server/discover' request handler completed in 13.4932ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/list' request handler called.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/list' request handler completed in 8.2379ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/list' request handler called.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/list' request handler completed in 0.3516ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'server/discover' request handler called.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'server/discover' request handler completed in 0.137ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/list' request handler called.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/list' request handler completed in 0.5419ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler called.
+info: ModelContextProtocol.Server.McpServer[2065726448]
+      "buscar_canciones" completed. IsError = False.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler completed in 41.9501ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler called.
+info: ModelContextProtocol.Server.McpServer[2065726448]
+      "guardar_cancion_encontrada" completed. IsError = False.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler completed in 10.189ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'server/discover' request handler called.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'server/discover' request handler completed in 0.1317ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/list' request handler called.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/list' request handler completed in 0.2441ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler called.
+info: ModelContextProtocol.Server.McpServer[2065726448]
+      "buscar_canciones" completed. IsError = False.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler completed in 1.1919ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler called.
+info: ModelContextProtocol.Server.McpServer[2065726448]
+      "guardar_cancion_encontrada" completed. IsError = False.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler completed in 1.6311ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler called.
+info: ModelContextProtocol.Server.McpServer[2065726448]
+      "buscar_canciones" completed. IsError = False.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler completed in 0.6169ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler called.
+info: ModelContextProtocol.Server.McpServer[2065726448]
+      "guardar_cancion_encontrada" completed. IsError = False.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler completed in 2.2874ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler called.
+info: ModelContextProtocol.Server.McpServer[2065726448]
+      "buscar_canciones" completed. IsError = False.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler completed in 0.2963ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler called.
+info: ModelContextProtocol.Server.McpServer[2065726448]
+      "buscar_canciones" completed. IsError = False.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler completed in 0.1666ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler called.
+info: ModelContextProtocol.Server.McpServer[2065726448]
+      "guardar_cancion_encontrada" completed. IsError = False.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler completed in 0.1244ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler called.
+info: ModelContextProtocol.Server.McpServer[2065726448]
+      "guardar_cancion_encontrada" completed. IsError = False.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler completed in 1.2714ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler called.
+info: ModelContextProtocol.Server.McpServer[2065726448]
+      "guardar_cancion_manual" completed. IsError = False.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler completed in 0.8921ms.
+info: ModelContextProtocol.Server.McpServer[570385771]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler called.
+info: ModelContextProtocol.Server.McpServer[2065726448]
+      "listar_canciones_guardadas" completed. IsError = False.
+info: ModelContextProtocol.Server.McpServer[1867955179]
+      Server (AsistenteMusical.McpServer 1.0.0.0), Client (AsistenteMusical.Chat.Console 1.0.0.0) method 'tools/call' request handler completed in 1.0551ms.
+
+# > curl http://localhost:5000/
+{
+    "servicio": "AsistenteMusical MCP",
+    "mcp": "http://localhost:5000/mcp",
+    "proveedorCatalogo": "Mock",
+    "herramientas": [
+        "buscar_canciones",
+        "guardar_cancion_encontrada",
+        "guardar_cancion_manual",
+        "listar_canciones_guardadas",
+        "canciones_guardadas_por_artista",
+        "canciones_guardadas_por_genero"
+    ],
+    "estado": "activo"
+}

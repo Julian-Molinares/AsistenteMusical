@@ -1,0 +1,16 @@
+# Evidencia 2: el cliente muestra el modelo, la URL del LLM y la URL de MCP
+# > dotnet run --project src/AsistenteMusical.Chat.Console   (luego /config)
+
+Configuración efectiva
+  Modelo local:  qwen3.5:9b   (think=false, num_ctx=8192, temperature=0.2)
+  API del LLM:   http://localhost:11434/api/chat
+  Servidor MCP:  http://localhost:5000/mcp
+  Máx. llamadas: 6   timeout: 180 s
+
+Tú: /config
+Configuración efectiva
+  Modelo local:  qwen3.5:9b   (think=false, num_ctx=8192, temperature=0.2)
+  API del LLM:   http://localhost:11434/api/chat
+  Servidor MCP:  http://localhost:5000/mcp
+  Máx. llamadas: 6   timeout: 180 s
+
