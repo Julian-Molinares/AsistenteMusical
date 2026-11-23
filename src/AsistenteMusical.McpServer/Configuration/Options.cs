@@ -11,7 +11,6 @@ public sealed class CatalogOptions
 {
     public string Provider { get; set; } = "Mock";
     public string MockFile { get; set; } = "data/mock-catalog.json";
-    public int MaxResults { get; set; } = 10;
     public int SearchCacheMinutes { get; set; } = 30;
 }
 
