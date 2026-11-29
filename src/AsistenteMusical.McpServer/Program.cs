@@ -34,7 +34,7 @@ builder.Services.AddSingleton<ISongCatalogProvider>(sp =>
     return o.Provider switch
     {
         "Mock" => new MockSongCatalogProvider(FromContentRoot(o.MockFile)),
-        // "Spotify" / "YouTube": NO implementar hasta que se indique (plan, sección 13).
+        // "Spotify" / "YouTube": Luego veo si lo hago.
         _ => throw new InvalidOperationException($"Proveedor de catálogo '{o.Provider}' no implementado. Usa 'Mock'.")
     };
 });
@@ -45,7 +45,7 @@ builder.Services.AddMcpServer()
 
 var app = builder.Build();
 
-// Falla al arrancar (no en la primera llamada) si el catálogo o la biblioteca no se pueden cargar.
+// Falla al arrancar por eso no sale a la primera peticion en el chat pero solo cuando no hay biblioteca o catalogo.
 var catalogo = app.Services.GetRequiredService<ISongCatalogProvider>();
 app.Services.GetRequiredService<ISongLibraryRepository>();
 

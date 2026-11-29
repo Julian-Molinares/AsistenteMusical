@@ -10,7 +10,7 @@ using Microsoft.Extensions.Configuration;
 Console.OutputEncoding = Encoding.UTF8;
 if (Console.IsInputRedirected) Console.InputEncoding = Encoding.UTF8;
 
-// Precedencia: appsettings.json → appsettings.Local.json → variables ASISTENTE_* → argumentos (--Llm:Model=...).
+// Precedencia: appsettings.json -> appsettings.Local.json -> variables ASISTENTE_* -> argumentos (--Llm:Model=...).
 var config = new ConfigurationBuilder()
     .AddJsonFile(Path.Combine(AppContext.BaseDirectory, "appsettings.json"), optional: true)
     .AddJsonFile(Path.Combine(AppContext.BaseDirectory, "appsettings.Local.json"), optional: true)
@@ -61,7 +61,7 @@ while (true)
     if (line is null) break;
     line = line.Trim();
     if (line.Length == 0) continue;
-    if (Console.IsInputRedirected) Console.WriteLine(line);   // eco para transcripciones
+    if (Console.IsInputRedirected) Console.WriteLine(line);
 
     if (line.StartsWith('/'))
     {

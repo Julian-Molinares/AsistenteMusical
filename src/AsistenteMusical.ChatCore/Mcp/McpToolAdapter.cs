@@ -17,7 +17,7 @@ public static class McpToolAdapter
         }
     };
 
-    /// <summary>Argumentos del LLM → diccionario para CallToolAsync. Tolera que el modelo mande un string JSON.</summary>
+    /// <summary>Argumentos del LLM -> diccionario para CallToolAsync. Tolera que el modelo mande un string JSON.</summary>
     public static Dictionary<string, object?> ToArguments(JsonElement args)
     {
         if (args.ValueKind == JsonValueKind.String)

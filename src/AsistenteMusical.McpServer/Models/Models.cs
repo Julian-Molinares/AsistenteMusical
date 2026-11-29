@@ -16,7 +16,7 @@ public sealed record SavedSong
     public required string Genero { get; init; }
     public string? Album { get; init; }
     public int? Anio { get; init; }
-    public required string Origen { get; init; }          // "catalogo" | "manual"
+    public required string Origen { get; init; } // "catalogo" o "manual", luego quito esto
     public string? Proveedor { get; init; }
     public string? IdExterno { get; init; }
     public DateTimeOffset GuardadaEn { get; init; } = DateTimeOffset.UtcNow;

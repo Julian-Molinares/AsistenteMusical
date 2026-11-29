@@ -38,7 +38,7 @@ public sealed class ChatOrchestrator(OllamaChatClient llm, IMcpToolClient mcp, i
                 var request = llm.BuildRequest(_history, _tools);
                 observer.OnLlmRequest(i, request);
                 var message = await llm.ChatAsync(request, ct);
-                _history.Add(message);   // se conserva el assistant CON sus tool_calls
+                _history.Add(message);   // se conserva el assistant con sus tool_calls
 
                 if (message.ToolCalls is not { Count: > 0 })
                 {
